@@ -1,0 +1,290 @@
+.node {
+  --node-bg: #fff;
+  --node-text: #0b0b0b;
+  --node-border: rgba(0, 0, 0, 0.7);
+
+  position: absolute;
+  z-index: 0;
+  border-radius: 8px;
+
+  border: none;
+  background: transparent;
+
+  color: var(--node-text);
+  padding: 16px;
+  font-weight: 700;
+  user-select: none;
+  cursor: pointer;
+  overflow: visible;
+}
+
+.node::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  border: 1px solid var(--node-border);
+  background: var(--node-bg);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.node--selected,
+.node--focus {
+  --node-bg: #0b0b0b;
+  --node-text: #fff;
+}
+
+.node__title {
+  position: relative;
+  z-index: 3;
+  display: block;
+  white-space: nowrap;
+  overflow-x: hidden;
+  text-overflow: ellipsis;
+}
+
+.node__input {
+  position: relative;
+  z-index: 3;
+  display: block;
+
+  width: 100%;
+  box-sizing: border-box;
+
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+
+  font: inherit;
+  font-weight: 700;
+
+  padding: 0;
+  margin: 0;
+
+  line-height: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.node--focus::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 14px;
+  height: 26px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.node__stack {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.node__stack::before,
+.node__stack::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid var(--node-border);
+}
+
+.node__stack::before {
+  transform: translateY(12px);
+}
+
+.node__stack::after {
+  transform: translateY(6px);
+}
+
+/* --- Blocks --- */
+
+.node__blocks {
+  position: relative;
+  z-index: 3;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.node__block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-radius: 999px;
+  padding: 6px 10px;
+
+  background: #0b0b0b;
+  color: #fff;
+
+  min-height: 24px;
+  cursor: grab;
+}
+
+.node__block--drop-target,
+.node__block[data-drop-target='true'] {
+  box-shadow: rgb(0, 117, 255) 0px 4px 3px;
+}
+
+.node__block-text {
+  display: block;
+  min-width: 0;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.node--selected .node__block {
+  background: #fff;
+  color: #0b0b0b;
+}
+
+.node__block--focused {
+  background: rgba(255, 255, 255, 0.35) !important;
+  color: #fff !important;
+}
+
+.node__block-input {
+  width: 100%;
+  box-sizing: border-box;
+
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+
+  font: inherit;
+  font-weight: 700;
+
+  padding: 0;
+  margin: 0;
+
+  line-height: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.node__block-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 18px;
+  height: 18px;
+
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin-left: 8px;
+
+  cursor: pointer;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+
+.node__block-delete--visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.node__block-delete-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+/* --- Add Block button --- */
+
+.node__add-block {
+  position: relative;
+  z-index: 3;
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+}
+
+.node__add-block-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.node__add-block-icon {
+  display: block;
+  width: 100%;
+  max-width: 128px;
+  height: auto;
+}
+
+.node__controls {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.node__btn {
+  position: absolute;
+  pointer-events: auto;
+}
+
+.node__btn--top {
+  left: 50%;
+  top: -12px;
+  transform: translateX(-50%);
+}
+
+.node__btn--bottom {
+  left: 50%;
+  bottom: -12px;
+  transform: translateX(-50%);
+}
+
+.node__btn--delete {
+  right: -10px;
+  top: -10px;
+}
+
+.node__btn--top,
+.node__btn--bottom,
+.node__btn--delete {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.node:hover .node__btn--top,
+.node:hover .node__btn--bottom {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.node--selected .node__btn--top,
+.node--selected .node__btn--bottom,
+.node--focus .node__btn--top,
+.node--focus .node__btn--bottom {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.node--selected .node__btn--delete,
+.node--focus .node__btn--delete {
+  opacity: 1;
+  pointer-events: auto;
+}
