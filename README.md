@@ -1,4 +1,4 @@
-# Node Tree — Test Assignment
+# Node Tree — Demo
 
 React + TypeScript + Redux app built with Vite.  
 Public repository, deployed on Vercel.
@@ -15,4 +15,17 @@ Public repository, deployed on Vercel.
 
 ```bash
 npm install
+```
+
+## Development
+
+```bash
+npm run dev
+```
+
+## Preview build locally
+
+```bash
+npm run build
+npm run preview
 ```
